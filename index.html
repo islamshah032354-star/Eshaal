@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dear Eshaal 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lato',sans-serif;
+    background:linear-gradient(135deg,#0d001a 0%,#1a0033 30%,#0a0020 60%,#1a0040 100%);
+    color:#fff;overflow-x:hidden;min-height:100vh
+  }
+
+  /* ── STARS ── */
+  .stars-bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .star{position:absolute;border-radius:50%;background:#fff;animation:twinkle linear infinite}
+  @keyframes twinkle{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:1;transform:scale(1.4)}}
+
+  /* ── PETALS ── */
+  .petals-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden}
+  .petal{position:absolute;top:-30px;animation:fall linear infinite;opacity:.85}
+  @keyframes fall{
+    0%{transform:translateY(-30px) rotate(0deg) translateX(0);opacity:.9}
+    100%{transform:translateY(110vh) rotate(720deg) translateX(70px);opacity:0}
+  }
+
+  /* ── FLOATING HEARTS ── */
+  .hearts-float{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  .fheart{position:absolute;bottom:-40px;animation:floatUp ease-in infinite;opacity:0}
+  @keyframes floatUp{
+    0%{bottom:-40px;opacity:0;transform:translateX(0) rotate(0deg)}
+    10%{opacity:.7}90%{opacity:.3}
+    100%{bottom:110vh;opacity:0;transform:translateX(80px) rotate(30deg)}
+  }
+
+  /* ── MUSIC BUTTON ── */
+  .music-btn{
+    position:fixed;top:1rem;right:1rem;z-index:100;
+    background:rgba(255,143,177,.15);border:1px solid rgba(255,143,177,.4);
+    color:#ffb8d1;padding:.5rem 1.1rem;border-radius:50px;
+    cursor:pointer;font-size:.85rem;backdrop-filter:blur(8px);
+    transition:all .3s;font-family:'Lato',sans-serif
+  }
+  .music-btn:hover{background:rgba(255,143,177,.32)}
+
+  /* ── SECTIONS ── */
+  section{position:relative;z-index:2}
+
+  /* ── HERO ── */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    text-align:center;padding:3rem 1.5rem;
+    background:radial-gradient(ellipse at center,rgba(160,60,180,.18) 0%,transparent 70%)
+  }
+  .hero-anime{font-size:clamp(60px,12vw,110px);margin-bottom:.8rem;animation:floatBob 3s ease-in-out infinite}
+  @keyframes floatBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.7rem,5vw,3.2rem);
+    background:linear-gradient(135deg,#ffd6e7,#c084fc,#93c5fd);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;line-height:1.3;margin-bottom:1.5rem
+  }
+  .hero-msg{
+    max-width:700px;font-size:clamp(.95rem,2.2vw,1.1rem);
+    line-height:1.9;color:rgba(255,220,235,.9);
+    font-style:italic;padding:1.5rem 2rem;
+    border:1px solid rgba(255,143,177,.25);border-radius:1.4rem;
+    background:rgba(255,100,170,.07);backdrop-filter:blur(6px);
+    margin:0 auto 2rem
+  }
+  .typing-wrap{min-height:2.4rem;margin-bottom:1.8rem}
+  #typing-text{
+    font-size:clamp(1rem,3vw,1.4rem);
+    background:linear-gradient(90deg,#ff8fb1,#c084fc);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+    font-family:'Playfair Display',serif;font-style:italic
+  }
+  .cursor{
+    display:inline-block;width:2px;height:1.15em;
+    background:#c084fc;animation:blink .8s step-end infinite;
+    vertical-align:middle;margin-left:2px
+  }
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  .glow-btn{
+    display:inline-block;padding:.85rem 2.4rem;
+    border-radius:50px;font-size:1rem;cursor:pointer;
+    border:none;font-family:'Lato',sans-serif;
+    background:linear-gradient(135deg,#ff8fb1,#c084fc);
+    color:#fff;letter-spacing:.05em;text-decoration:none;
+    box-shadow:0 0 22px rgba(255,143,177,.5),0 0 44px rgba(192,132,252,.3);
+    transition:all .3s
+  }
+  .glow-btn:hover{
+    box-shadow:0 0 32px rgba(255,143,177,.8),0 0 64px rgba(192,132,252,.5);
+    transform:translateY(-2px)
+  }
+
+  /* ── DIVIDER ── */
+  .divider{
+    width:80px;height:2px;margin:1.8rem auto;
+    background:linear-gradient(90deg,transparent,#c084fc,transparent)
+  }
+
+  /* ── SHARED SECTION STYLES ── */
+  .section{padding:5.5rem 1.5rem;text-align:center}
+  .section-inner{max-width:820px;margin:0 auto}
+  .section h2{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.6rem,4vw,2.5rem);
+    background:linear-gradient(135deg,#ffd6e7,#c084fc);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;margin-bottom:1.8rem
+  }
+  .anime-scene{
+    font-size:clamp(48px,9vw,88px);line-height:1;
+    margin:.8rem 0;animation:floatBob 3.2s ease-in-out infinite
+  }
+
+  /* ── CARDS (Why Special) ── */
+  .cards-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:1.2rem;margin-top:1.5rem
+  }
+  .card{
+    background:rgba(255,143,177,.07);
+    border:1px solid rgba(192,132,252,.22);
+    border-radius:1.1rem;padding:1.5rem 1rem;
+    backdrop-filter:blur(4px);
+    transition:transform .3s,box-shadow .3s;
+    opacity:0;transform:translateY(28px)
+  }
+  .card.visible{animation:fadeUp .6s forwards}
+  @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+  .card:hover{transform:translateY(-6px);box-shadow:0 10px 32px rgba(192,132,252,.22)}
+  .card .icon{font-size:2.6rem;margin-bottom:.6rem}
+  .card h3{font-size:1rem;color:#ffd6e7;margin-bottom:.5rem;font-weight:400}
+  .card p{font-size:.88rem;color:rgba(255,220,235,.72);line-height:1.65}
+
+  /* ── PROMISE LIST ── */
+  .promise-section{
+    background:radial-gradient(ellipse at center,rgba(192,132,252,.07) 0%,transparent 70%)
+  }
+  .promise-list{list-style:none;text-align:left;max-width:520px;margin:0 auto}
+  .promise-list li{
+    display:flex;align-items:flex-start;gap:.85rem;
+    padding:.75rem 0;border-bottom:1px solid rgba(255,143,177,.12);
+    font-size:.97rem;color:rgba(255,220,235,.88);line-height:1.65
+  }
+  .dot{
+    width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:7px;
+    background:linear-gradient(135deg,#ff8fb1,#c084fc)
+  }
+
+  /* ── MEMORIES ── */
+  .memories-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:1.1rem;margin-top:1.5rem
+  }
+  .mem-card{
+    background:linear-gradient(135deg,rgba(255,143,177,.1),rgba(192,132,252,.1));
+    border:1px solid rgba(147,197,253,.2);border-radius:1.1rem;
+    padding:1.3rem;opacity:0;transform:scale(.9)
+  }
+  .mem-card.visible{animation:popIn .55s forwards}
+  @keyframes popIn{to{opacity:1;transform:scale(1)}}
+  .mem-card .mem-icon{font-size:2rem;margin-bottom:.55rem}
+  .mem-card p{font-size:.88rem;color:rgba(255,220,235,.82);line-height:1.58}
+
+  /* ── MOON ENDING ── */
+  .moon-scene{
+    padding:5.5rem 1.5rem 4rem;text-align:center;
+    background:radial-gradient(ellipse at center top,rgba(147,197,253,.08) 0%,transparent 60%)
+  }
+  .moon-svg{margin:0 auto 2rem;display:block}
+  .final-msg{
+    font-family:'Playfair Display',serif;font-style:italic;
+    font-size:clamp(1.3rem,4vw,2rem);
+    background:linear-gradient(135deg,#ffd6e7,#fff,#c084fc);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+    animation:pulse 3s ease-in-out infinite
+  }
+  @keyframes pulse{0%,100%{opacity:.85}50%{opacity:1}}
+
+  /* ── SCROLL FADE-INS ── */
+  .fade-in{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .fade-in.visible{opacity:1;transform:translateY(0)}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:600px){
+    .hero-msg{padding:1.1rem 1.2rem}
+    .section{padding:3.5rem 1rem}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="stars-bg" id="stars-bg"></div>
+<div class="petals-container" id="petals"></div>
+<div class="hearts-float" id="hearts-float"></div>
+
+<button class="music-btn" id="music-btn" onclick="toggleMusic()">♪ Music On</button>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-anime">🌸💕🌸</div>
+
+  <h1>Dear Eshaal,<br>Please Give Me a Chance ❤️</h1>
+
+  <div class="typing-wrap">
+    <span id="typing-text"></span><span class="cursor"></span>
+  </div>
+
+  <div class="hero-msg">
+    Eshaal, I know you may not be interested in a relationship right now, and I respect your feelings.
+    I just want you to know that you are very special to me. I promise to always respect, support, and care for you.
+    Your happiness means a lot to me, and I hope one day you'll see how sincere my feelings are.
+    No matter what your decision is, I will always wish the best for you.
+  </div>
+
+  <a href="#special" class="glow-btn">Discover What You Mean to Me 💫</a>
+</section>
+
+<!-- ══════════ WHY YOU'RE SPECIAL ══════════ -->
+<section class="section" id="special">
+  <div class="section-inner">
+    <div class="anime-scene fade-in">✨👧🌷</div>
+    <h2 class="fade-in">Why You're Special</h2>
+    <div class="divider"></div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="icon">💎</div>
+        <h3>Your Unique Soul</h3>
+        <p>There is no one in this world quite like you. Your essence is a rare gem that shines in ways only I seem to notice.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🌸</div>
+        <h3>Your Kindness</h3>
+        <p>The warmth you carry touches everything around you. Your kindness makes the world a gentler, more beautiful place.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⭐</div>
+        <h3>Your Strength</h3>
+        <p>You face every challenge with grace. Your quiet strength is one of the most inspiring things I have ever witnessed.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🌙</div>
+        <h3>Your Presence</h3>
+        <p>Just knowing you exist in this world makes it brighter. Your presence alone changes the atmosphere of any room.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🦋</div>
+        <h3>Your Spirit</h3>
+        <p>Free, beautiful, and impossible to forget. You are the kind of person that leaves a mark on every heart that meets you.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💫</div>
+        <h3>Your Smile</h3>
+        <p>Your smile is the kind that stays with someone long after you've left. It is my favourite thing in the whole world.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MY PROMISE ══════════ -->
+<section class="section promise-section" id="promise">
+  <div class="section-inner">
+    <div class="anime-scene fade-in">🤲💜🤲</div>
+    <h2 class="fade-in">My Promise to You</h2>
+    <div class="divider"></div>
+    <ul class="promise-list fade-in">
+      <li><span class="dot"></span>I promise to always respect your choices, your boundaries, and your freedom, no matter what.</li>
+      <li><span class="dot"></span>I promise to stand by you in your darkest hours without ever asking for anything in return.</li>
+      <li><span class="dot"></span>I promise to celebrate your smallest victories as if they were the greatest achievements on earth.</li>
+      <li><span class="dot"></span>I promise to never make you feel less than the extraordinary person you truly are.</li>
+      <li><span class="dot"></span>I promise to be honest with you, always — even when the truth is hard to say.</li>
+      <li><span class="dot"></span>I promise that your happiness will always come before my own desires.</li>
+      <li><span class="dot"></span>I promise, no matter what you decide, my sincere prayers for you will never stop.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════ MEMORIES ══════════ -->
+<section class="section" id="memories">
+  <div class="section-inner">
+    <div class="anime-scene fade-in">🌅🫶🌅</div>
+    <h2 class="fade-in">Memories I Hope to Create</h2>
+    <div class="divider"></div>
+    <div class="memories-grid">
+      <div class="mem-card">
+        <div class="mem-icon">🌄</div>
+        <p>Watching a sunrise together, wrapped in peaceful silence, as the sky turns gold and pink.</p>
+      </div>
+      <div class="mem-card">
+        <div class="mem-icon">📚</div>
+        <p>Sharing our favourite books and stories, losing ourselves in imaginary worlds side by side.</p>
+      </div>
+      <div class="mem-card">
+        <div class="mem-icon">🍵</div>
+        <p>Late evening chai and quiet conversations that stretch past midnight without realising.</p>
+      </div>
+      <div class="mem-card">
+        <div class="mem-icon">🌧️</div>
+        <p>Dancing in the rain, laughing until our cheeks hurt, with no care in the world.</p>
+      </div>
+      <div class="mem-card">
+        <div class="mem-icon">🌠</div>
+        <p>Lying under a starlit sky, dreaming out loud and counting every constellation we can name.</p>
+      </div>
+      <div class="mem-card">
+        <div class="mem-icon">🌻</div>
+        <p>Growing together — learning, exploring, becoming the best versions of ourselves.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MOON ENDING ══════════ -->
+<section class="moon-scene" id="ending">
+  <svg class="moon-svg" width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Glowing crescent moon with a blossom">
+    <title>Moonlit scene</title>
+    <defs>
+      <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff9e6" stop-opacity="1"/>
+        <stop offset="60%" stop-color="#ffe4b5" stop-opacity=".8"/>
+        <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="moonFace" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff9e6"/>
+        <stop offset="100%" stop-color="#ffd580"/>
+      </radialGradient>
+    </defs>
+    <circle cx="110" cy="110" r="100" fill="url(#moonGlow)" opacity=".4"/>
+    <circle cx="110" cy="110" r="65" fill="url(#moonFace)"/>
+    <circle cx="130" cy="95"  r="48" fill="#0d001a"/>
+    <text x="110" y="128" text-anchor="middle" font-size="38">🌸</text>
+    <g fill="none" stroke="#ffd580" stroke-width="1" opacity=".55">
+      <line x1="110" y1="5"   x2="110" y2="25"/>
+      <line x1="110" y1="195" x2="110" y2="215"/>
+      <line x1="5"   y1="110" x2="25"  y2="110"/>
+      <line x1="195" y1="110" x2="215" y2="110"/>
+      <line x1="33"  y1="33"  x2="47"  y2="47"/>
+      <line x1="173" y1="173" x2="187" y2="187"/>
+      <line x1="187" y1="33"  x2="173" y2="47"/>
+      <line x1="47"  y1="173" x2="33"  y2="187"/>
+    </g>
+  </svg>
+
+  <p class="final-msg fade-in">
+    "Eshaal, the choice is yours,<br>but my feelings are genuine. ❤️"
+  </p>
+
+  <div class="divider"></div>
+
+  <p class="fade-in" style="color:rgba(255,210,230,.72);font-size:.97rem;max-width:480px;margin:0 auto 2rem;line-height:1.85">
+    Whatever you decide, these words will always be true.<br>
+    You are, and will always remain, someone extraordinarily special to me.
+  </p>
+
+  <div style="font-size:3rem;margin-bottom:1.2rem;animation:floatBob 3s ease-in-out infinite">🌹💌🌹</div>
+
+  <p style="color:rgba(255,143,177,.55);font-size:.78rem;letter-spacing:.14em">
+    WITH ALL SINCERITY &nbsp;•&nbsp; ALWAYS &nbsp;•&nbsp; ❤️
+  </p>
+</section>
+
+<script>
+// ── STARS ──
+(function(){
+  const bg=document.getElementById('stars-bg');
+  for(let i=0;i<130;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    const z=Math.random()*2.5+.5;
+    s.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${2+Math.random()*4}s;animation-delay:${Math.random()*5}s`;
+    bg.appendChild(s);
+  }
+})();
+
+// ── PETALS ──
+(function(){
+  const c=document.getElementById('petals');
+  const e=['🌸','🌹','🌺','💮','🏵️'];
+  for(let i=0;i<20;i++){
+    const p=document.createElement('div');
+    p.className='petal';
+    p.textContent=e[Math.floor(Math.random()*e.length)];
+    p.style.cssText=`left:${Math.random()*100}%;font-size:${14+Math.random()*12}px;animation-duration:${6+Math.random()*8}s;animation-delay:${Math.random()*12}s`;
+    c.appendChild(p);
+  }
+})();
+
+// ── FLOATING HEARTS ──
+(function(){
+  const c=document.getElementById('hearts-float');
+  const e=['💕','💗','💖','💝','💓','🌸'];
+  for(let i=0;i<14;i++){
+    const h=document.createElement('div');
+    h.className='fheart';
+    h.textContent=e[Math.floor(Math.random()*e.length)];
+    h.style.cssText=`left:${Math.random()*100}%;font-size:${14+Math.random()*16}px;animation-duration:${8+Math.random()*10}s;animation-delay:${Math.random()*14}s`;
+    c.appendChild(h);
+  }
+})();
+
+// ── TYPING EFFECT ──
+(function(){
+  const phrases=[
+    'You are my favourite thought...',
+    'Your smile lights up my world...',
+    'Every day is brighter because of you...',
+    'I mean every single word...',
+    'You deserve all the love in the world...'
+  ];
+  let pi=0,ci=0,del=false;
+  const el=document.getElementById('typing-text');
+  function tick(){
+    const phrase=phrases[pi];
+    if(!del){
+      el.textContent=phrase.slice(0,ci+1);ci++;
+      if(ci===phrase.length){del=true;setTimeout(tick,1900);return}
+    } else {
+      el.textContent=phrase.slice(0,ci-1);ci--;
+      if(ci===0){del=false;pi=(pi+1)%phrases.length;setTimeout(tick,400);return}
+    }
+    setTimeout(tick,del?45:65);
+  }
+  tick();
+})();
+
+// ── SCROLL ANIMATIONS ──
+(function(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting)return;
+      e.target.classList.add('visible');
+      if(e.target.classList.contains('card')){
+        e.target.parentElement.querySelectorAll('.card').forEach((c,i)=>{
+          c.style.animationDelay=i*.1+'s';c.classList.add('visible');
+        });
+      }
+      if(e.target.classList.contains('mem-card')){
+        e.target.parentElement.querySelectorAll('.mem-card').forEach((m,i)=>{
+          m.style.animationDelay=i*.12+'s';m.classList.add('visible');
+        });
+      }
+    });
+  },{threshold:.1});
+  document.querySelectorAll('.fade-in,.card,.mem-card').forEach(el=>obs.observe(el));
+})();
+
+// ── AMBIENT MUSIC (Web Audio API) ──
+let audioCtx=null,gainNode=null,oscNodes=[],musicOn=false;
+function toggleMusic(){
+  const btn=document.getElementById('music-btn');
+  if(!musicOn){
+    audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+    gainNode=audioCtx.createGain();
+    gainNode.gain.setValueAtTime(0,audioCtx.currentTime);
+    gainNode.gain.linearRampToValueAtTime(.055,audioCtx.currentTime+1.2);
+    gainNode.connect(audioCtx.destination);
+    [[220,0],[261.63,.25],[329.63,.5],[392,.8],[523.25,1.1]].forEach(([f,d])=>{
+      const o=audioCtx.createOscillator();
+      o.type='sine';o.frequency.value=f;
+      o.connect(gainNode);o.start(audioCtx.currentTime+d);
+      oscNodes.push(o);
+    });
+    musicOn=true;btn.textContent='♪ Music Off';
+  } else {
+    if(gainNode)gainNode.gain.linearRampToValueAtTime(0,audioCtx.currentTime+.6);
+    setTimeout(()=>{oscNodes.forEach(o=>{try{o.stop()}catch(_){}});oscNodes=[]},700);
+    musicOn=false;btn.textContent='♪ Music On';
+  }
+}
+</script>
+</body>
+</html>
